@@ -2872,6 +2872,58 @@ def create_app():
                                 max_tokens=gr.Slider(50, 2500, step=25, value=150, label="max_tokens", info=f'Maximum number of tokens to generate per output sequence')
                             )
 
+            with gr.TabItem("Image", id=2):
+                with gr.Row(visible=False) as row_image_out:
+                    image_output = gr.Image(value=f'{DEFAULT_IMAGE}', label="Image", show_label=False)
+                with gr.Row(visible=True) as row_image_prompt:
+                    image_prompt = gr.Textbox(placeholder=f'80s sports car cruising down a scenic coastal highway at sunset shot on Kodak Ektar 100', value=f'80s sports car cruising down a scenic coastal highway at sunset shot on Kodak Ektar 100', label="Prompt", show_label=True, visible=True, lines=4)
+                with gr.Row() as row_image_generate:
+                    image_generate_btn = gr.Button("GENERATE IMAGE", variant="primary")
+                
+                with gr.Row(visible=True) as row_image:
+                    with gr.Accordion(("Settings"), open=False, visible=True) as acc_image_settings:
+                        image_model=gr.Dropdown(defaults_frontend['image_models'], label="Model ID", info="Select a Image model")
+                        
+                        image_device=gr.Radio(["cpu", "cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
+                        image_compute_type=gr.Radio(["torch.float16", "torch.float32"], value="torch.float16", label="Compute type", info="Select a compute type")
+                
+
+
+            with gr.TabItem("3D", id=4):
+                trells_output = gr.Video(value=None, label="Video", show_label=False, visible=False)
+                
+                with gr.Row(visible=True) as row_3d_input:
+                    trellis_input = gr.Image(label="Upload Image", height=300, type="filepath")
+                    trellis_input_path = gr.Textbox(visible=False)    
+                    
+                with gr.Row(visible=True) as row_3d_generate:
+                    trellis_output_path = gr.Textbox(visible=False)  
+                    btn_trellis_generate = gr.Button("IMAGE TO 3D")
+
+
+
+                btn_trellis_generate.click(
+                    get_trellis_image_path,
+                    trellis_input,
+                    trellis_input_path
+                ).then(
+                    lambda: gr.update(visible=False), 
+                    None, 
+                    trellis_input
+                ).then(
+                    lambda: gr.update(visible=True), 
+                    None, 
+                    trells_output
+                ).then(
+                    trellis_generate,
+                    trellis_input_path,
+                    [trells_output,trellis_output_path]
+                ).then(
+                    lambda: gr.update(visible=True), 
+                    None, 
+                    trellis_input
+                )
+
             with gr.TabItem("VIP", id=5):
 
                 
@@ -2911,23 +2963,7 @@ def create_app():
                         with gr.Row(visible=False) as row_vip_settings_point:
                             with gr.Accordion("Pointillismus", open=True):
                                 vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Farbradius")
-                        
-            with gr.TabItem("Image", id=2):
-                with gr.Row(visible=False) as row_image_out:
-                    image_output = gr.Image(value=f'{DEFAULT_IMAGE}', label="Image", show_label=False)
-                with gr.Row(visible=True) as row_image_prompt:
-                    image_prompt = gr.Textbox(placeholder=f'80s sports car cruising down a scenic coastal highway at sunset shot on Kodak Ektar 100', value=f'80s sports car cruising down a scenic coastal highway at sunset shot on Kodak Ektar 100', label="Prompt", show_label=True, visible=True, lines=4)
-                with gr.Row() as row_image_generate:
-                    image_generate_btn = gr.Button("GENERATE IMAGE", variant="primary")
-                
-                with gr.Row(visible=True) as row_image:
-                    with gr.Accordion(("Settings"), open=False, visible=True) as acc_image_settings:
-                        image_model=gr.Dropdown(defaults_frontend['image_models'], label="Model ID", info="Select a Image model")
-                        
-                        image_device=gr.Radio(["cpu", "cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
-                        image_compute_type=gr.Radio(["torch.float16", "torch.float32"], value="torch.float16", label="Compute type", info="Select a compute type")
-                
-                                            
+                                                   
             with gr.TabItem("Video", id=3):
 
 
@@ -2981,42 +3017,6 @@ def create_app():
 
                         video_fps=gr.Slider(1, 30, step=1, value=10, label="video_fps", info=f"Choose video_fps.")
 
-
-
-            with gr.TabItem("3D", id=4):
-                trells_output = gr.Video(value=None, label="Video", show_label=False, visible=False)
-                
-                with gr.Row(visible=True) as row_3d_input:
-                    trellis_input = gr.Image(label="Upload Image", height=300, type="filepath")
-                    trellis_input_path = gr.Textbox(visible=False)    
-                    
-                with gr.Row(visible=True) as row_3d_generate:
-                    trellis_output_path = gr.Textbox(visible=False)  
-                    btn_trellis_generate = gr.Button("IMAGE TO 3D")
-
-
-
-                btn_trellis_generate.click(
-                    get_trellis_image_path,
-                    trellis_input,
-                    trellis_input_path
-                ).then(
-                    lambda: gr.update(visible=False), 
-                    None, 
-                    trellis_input
-                ).then(
-                    lambda: gr.update(visible=True), 
-                    None, 
-                    trells_output
-                ).then(
-                    trellis_generate,
-                    trellis_input_path,
-                    [trells_output,trellis_output_path]
-                ).then(
-                    lambda: gr.update(visible=True), 
-                    None, 
-                    trellis_input
-                )
 
 
 
