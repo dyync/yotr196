@@ -2950,19 +2950,19 @@ def create_app():
                                 
                         with gr.Row(visible=False) as row_vip_settings_aquarell:
                             with gr.Accordion("Aquarell", open=True):
-                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.45, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
+                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=100, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.8, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
                                                         
                         with gr.Row(visible=False) as row_vip_settings_bleistift:
                             with gr.Accordion("Bleistift", open=True):
                                 vip_cv2_bleistift_buntstift=gr.Radio(["Bleistift", "Buntstift"], value="Bleistift", label="Farbe")
-                                vip_cv2_bleistift_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_bleistift_radius = gr.Slider(0.00, 1, value=0.07, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
+                                vip_cv2_bleistift_pinsel = gr.Slider(1, 50, value=20, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_bleistift_radius = gr.Slider(0.00, 1, value=0.07, step=0.01, label="Pixelradius", info=f"Ähnliche Pixel")
                                 vip_cv2_bleistift_schatten = gr.Slider(0.00, 1, value=0.05, step=0.01, label="Schatten")
                                                         
                         with gr.Row(visible=False) as row_vip_settings_point:
                             with gr.Accordion("Pointillismus", open=True):
-                                vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Farbradius")
+                                vip_cv2_point_color = gr.Slider(1, 200, value=20, step=5, label="Radius", info=f"Farbtupfer")
                                                    
             with gr.TabItem("Video", id=3):
 
